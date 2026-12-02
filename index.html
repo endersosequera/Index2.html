@@ -7,11 +7,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --fondo-base: #E6E9F0;
+      --fondo-base: #F1F2F6;
       --blanco: #FFFFFF;
       --texto: #1A1A1A;
       --gris-texto: #666666;
-      --sombra-suave: rgba(163, 177, 198, 0.5);
       --borde-radio: 18px;
     }
 
@@ -19,7 +18,7 @@
 
     body {
       font-family: 'Inter', system-ui, sans-serif;
-      background-color: #F1F2F6;
+      background-color: var(--fondo-base);
       color: var(--texto);
       min-height: 100vh;
       display: flex;
@@ -42,9 +41,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* =========================================
-       LOGO SUPERIOR (DIBUJADO CON CSS)
-       ========================================= */
+    /* LOGO SUPERIOR (AHORA CON LA IMAGEN REAL) */
     .logo-wrapper {
       width: 110px;
       height: 110px;
@@ -55,68 +52,20 @@
       align-items: center;
       margin-bottom: 20px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+      overflow: hidden; /* Para que la imagen respete el círculo */
     }
 
-    /* Construcción de la "u" geométrica */
-    .u-logo {
-      position: relative;
-      width: 44px;
-      height: 48px;
-      margin-top: 5px;
+    .logo-wrapper img {
+      width: 80%;
+      height: 80%;
+      object-fit: contain;
     }
 
-    .dot-left, .dot-right {
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      top: 0;
-    }
-    .dot-left { left: 0; background: #E91E63; }
-    .dot-right { right: 0; background: #00BCD4; }
-
-    .col-left, .col-right {
-      position: absolute;
-      width: 12px;
-      top: 14px;
-    }
-    .col-left { left: 0; height: 20px; background: #D81B60; }
-    .col-right { right: 0; height: 24px; background: #03A9F4; }
-
-    .base {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 44px;
-      height: 26px;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-      overflow: hidden;
-      display: flex;
-    }
-    .base-left { width: 16px; height: 100%; background: #FF9800; }
-    .base-mid { width: 16px; height: 100%; background: #CDDC39; }
-    .base-right { width: 12px; height: 100%; background: #009688; }
-
-    .notch {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 14px;
-      height: 14px;
-      background: var(--blanco);
-      border-top-left-radius: 4px;
-    }
-
-    /* =========================================
-       TIPOGRAFÍA Y RESTO
-       ========================================= */
-
+    /* TEXTOS Y BOTONES */
     h1 {
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       font-weight: 800;
       margin-bottom: 8px;
-      letter-spacing: -0.5px;
       color: #1A202C;
     }
 
@@ -143,15 +92,8 @@
       transition: transform 0.3s ease;
     }
 
-    .social-icons a:hover {
-      transform: scale(1.15);
-    }
-
-    .social-icons svg {
-      width: 28px;
-      height: 28px;
-      fill: currentColor;
-    }
+    .social-icons a:hover { transform: scale(1.15); }
+    .social-icons svg { width: 28px; height: 28px; fill: currentColor; }
 
     .links-container {
       width: 100%;
@@ -189,51 +131,33 @@
       flex-shrink: 0;
     }
 
-    .u-mini-wrapper {
-      transform: scale(0.5); 
+    /* El logo pequeño en el botón */
+    .icon-box img {
+      width: 80%;
+      height: 80%;
+      object-fit: contain;
     }
 
-    /* TIPOGRAFÍA KUENTRO CON LA "u" METIDA */
-    .wordmark {
-      display: flex;
-      align-items: center;
-      font-family: 'Inter', sans-serif;
-      font-weight: 700;
+    /* El texto de Kuentro en el botón 2 */
+    .text-kuentro {
+      font-weight: 900;
       font-size: 1.1rem;
-      color: #333;
+      color: #1A202C;
       letter-spacing: -0.5px;
+      font-family: 'Inter', sans-serif;
     }
-
-    /* Ajustamos la "u" pequeña para que encaje en la palabra */
-    .wordmark .u-logo {
-      width: 20px;
-      height: 22px;
-      margin: 0 2px;
-      margin-top: 4px;
-      transform: scale(1.4); /* La agrandamos un poco */
-    }
-
-    /* Achicamos los elementos internos de la "u" para la palabra */
-    .wordmark .u-logo .dot-left, .wordmark .u-logo .dot-right { width: 5px; height: 5px; }
-    .wordmark .u-logo .col-left, .wordmark .u-logo .col-right { width: 5px; top: 6px; }
-    .wordmark .u-logo .col-left { height: 9px; }
-    .wordmark .u-logo .col-right { height: 11px; }
-    .wordmark .u-logo .base { width: 20px; height: 12px; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; }
-    .wordmark .u-logo .base-left { width: 7px; }
-    .wordmark .u-logo .base-mid { width: 7px; }
-    .wordmark .u-logo .base-right { width: 6px; }
-    .wordmark .u-logo .notch { width: 6px; height: 6px; border-top-left-radius: 2px; }
 
     .btn-text {
       flex-grow: 1;
       text-align: left;
-      margin-left: 10px;
+      margin-left: 5px;
     }
 
     .dots {
       color: #A0AEC0;
       font-size: 1.4rem;
       font-weight: bold;
+      margin-left: 10px;
     }
 
     /* TIENDAS DE DESCARGA */
@@ -262,11 +186,7 @@
       box-shadow: 0 6px 12px rgba(0,0,0,0.08);
     }
 
-    .download-btn svg {
-      width: 30px;
-      height: 30px;
-      fill: currentColor;
-    }
+    .download-btn svg { width: 30px; height: 30px; fill: currentColor; }
 
     .footer {
       margin-top: 40px;
@@ -280,23 +200,10 @@
 
   <div class="container">
     
-    <!-- LOGO SUPERIOR -->
+    <!-- LOGO SUPERIOR CON LA IMAGEN REAL -->
     <div class="logo-wrapper">
-      <div class="u-logo">
-        <div class="dot-left"></div>
-        <div class="col-left"></div>
-        
-        <div class="dot-right"></div>
-        <div class="col-right"></div>
-        
-        <div class="base">
-          <div class="base-left"></div>
-          <div class="base-mid"></div>
-          <div class="base-right"></div>
-        </div>
-        
-        <div class="notch"></div>
-      </div>
+      <!-- Imagen real del logo que me pasaste -->
+      <img src="https://i.ibb.co/3s6yG5R/kuentro-logo.png" alt="Logo Kuentro">
     </div>
 
     <h1>KuentroApp</h1>
@@ -317,42 +224,16 @@
     <div class="links-container">
       <a href="https://kuentro.ai" class="link-btn" target="_blank">
         <div class="icon-box">
-          <div class="u-logo u-mini-wrapper">
-            <div class="dot-left"></div>
-            <div class="col-left"></div>
-            <div class="dot-right"></div>
-            <div class="col-right"></div>
-            <div class="base">
-              <div class="base-left"></div>
-              <div class="base-mid"></div>
-              <div class="base-right"></div>
-            </div>
-            <div class="notch"></div>
-          </div>
+          <!-- Imagen real en el botón de Postúlate -->
+          <img src="https://i.ibb.co/3s6yG5R/kuentro-logo.png" alt="U">
         </div>
         <span class="btn-text">¡Postúlate en Kuentro! 🚀</span>
         <span class="dots">⋮</span>
       </a>
 
-      <!-- BOTÓN CON EL LOGO METIDO EN LA PALABRA -->
       <a href="https://wa.me/584244264456" class="link-btn" target="_blank">
-        <div class="icon-box" style="justify-content: flex-start;">
-          <span class="wordmark">
-            K
-            <div class="u-logo">
-              <div class="dot-left"></div>
-              <div class="col-left"></div>
-              <div class="dot-right"></div>
-              <div class="col-right"></div>
-              <div class="base">
-                <div class="base-left"></div>
-                <div class="base-mid"></div>
-                <div class="base-right"></div>
-              </div>
-              <div class="notch"></div>
-            </div>
-            entro
-          </span>
+        <div class="icon-box">
+          <span class="text-kuentro">Kuentro</span>
         </div>
         <span class="btn-text">Atención al Cliente 📱</span>
         <span class="dots">⋮</span>
