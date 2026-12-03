@@ -5,117 +5,127 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Tasas BCV | Algorithmics</title>
     <style>
+        /* Paleta de colores vibrantes oficiales de Algorithmics */
         :root {
-            --algo-purple: #602B7A;
-            --algo-pink: #C359CC;
-            --algo-shock: #DF08C4;
-            --bg-dark: #121212;
-            --card-dark: #1e1e1e;
-            --text-light: #f0f0f0;
-            --text-muted: #999;
-            --green-up: #4CAF50;
-            --red-down: #f44336;
-            --border-subtle: #333;
+            --algo-purple: #602B7A; /* Morado oscuro */
+            --algo-pink: #C359CC;   /* Morado claro */
+            --algo-shock: #DF08C4;  /* Rosa vibrante */
+            --algo-green: #00C853;  /* Verde vibrante (para el botón USD) */
+            --algo-bg: #F8F6FA;     /* Fondo claro con un toque de morado */
+            --text-dark: #2D1B36;   /* Texto oscuro */
+            --text-light: #6B4C7A;  /* Texto secundario */
+            --white: #FFFFFF;
+            --border-color: #E6DFEC;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
 
         body {
-            background: var(--bg-dark);
+            background-color: var(--algo-bg);
             min-height: 100vh;
             display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding: 16px;
-            color: var(--text-light);
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-dark);
+            overflow-x: hidden;
         }
 
         .app-container {
             width: 100%;
-            max-width: 420px;
-            padding-bottom: 40px;
+            max-width: 500px;
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* Logo Oficial de Algorithmics */
+        /* Logo Oficial */
         .logo-area {
             text-align: center;
             margin-bottom: 24px;
-            padding: 10px 0;
+            margin-top: 10px;
         }
         .official-logo {
-            width: 90px;
-            height: auto;
+            height: 50px; /* Ajustado para que se vea nítido */
+            width: auto;
             margin: 0 auto 12px;
             display: block;
-            border-radius: 12px;
         }
         .logo-area h1 {
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: var(--text-light);
-            letter-spacing: 0.5px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--algo-purple);
+            letter-spacing: -0.5px;
         }
         .logo-area p {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 4px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 600;
         }
 
-        /* Tarjeta Principal */
-        .rate-card {
-            background: var(--card-dark);
-            border-radius: 24px;
-            padding: 20px;
-            margin-bottom: 16px;
-            border: 1px solid var(--border-subtle);
-            position: relative;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-        }
-
-        /* Pestañas USD/EUR */
-        .currency-tabs {
+        /* Contenedor Deslizable (Swipe) */
+        .swipe-container {
             display: flex;
-            gap: 8px;
-            margin-bottom: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 16px;
+            padding-bottom: 20px;
+            /* Ocultar barra de scroll para que se vea limpio */
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            margin: 0 -20px; /* Expansión hacia los bordes */
+            padding-left: 20px;
+            padding-right: 20px;
         }
-        .currency-tab {
-            flex: 1;
-            padding: 14px 8px;
-            border: none;
+        .swipe-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Tarjetas de Tasa */
+        .rate-card {
+            flex: 0 0 88%; /* Toma casi todo el ancho, dejando ver un pedacito de la siguiente */
+            scroll-snap-align: center;
+            background: var(--white);
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(96, 43, 122, 0.08);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Encabezado de la Tarjeta (Botón verde como Al Cambio) */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .currency-title {
+            background: var(--algo-green);
+            color: var(--white);
+            padding: 10px 20px;
             border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-            background: #2a2a2a;
-            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
         }
-        .currency-tab.active {
-            background: var(--algo-shock);
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(223, 8, 196, 0.4);
-        }
-        .currency-tab.active.usd {
-            background: var(--algo-purple);
-            box-shadow: 0 4px 12px rgba(96, 43, 122, 0.5);
+        .currency-title.eur-title {
+            background: var(--algo-shock); /* Rosa vibrante para el Euro */
         }
 
         /* Filas de cálculo */
         .calc-row {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 16px 0;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-        .calc-row:last-of-type {
-            border-bottom: none;
+            align-items: flex-end;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--algo-bg);
         }
         .calc-label {
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             font-weight: 800;
             color: var(--text-light);
-            width: 40px;
         }
         .calc-input-wrapper {
             flex: 1;
@@ -127,150 +137,146 @@
         .calc-input-wrapper input {
             background: transparent;
             border: none;
-            color: var(--text-light);
-            font-size: 2rem;
-            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 2.2rem;
+            font-weight: 800;
             text-align: right;
             width: 100%;
             outline: none;
         }
-        .calc-input-wrapper input::placeholder {
-            color: #444;
-        }
         .calc-value {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--text-light);
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-dark);
         }
         .copy-btn {
-            background: none;
+            background: var(--algo-bg);
             border: none;
-            color: var(--text-muted);
+            color: var(--algo-purple);
             font-size: 1.2rem;
             cursor: pointer;
-            padding: 4px;
+            padding: 8px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        .copy-btn:active { color: var(--algo-shock); }
 
-        /* Fila de variación (subida/bajada) */
+        /* Variación del día */
         .variation-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 16px;
-            margin-top: 8px;
-            border-top: 1px solid var(--border-subtle);
         }
         .variation-badge {
-            font-size: 0.95rem;
-            font-weight: 600;
+            font-size: 1rem;
+            font-weight: 700;
             display: flex;
             align-items: center;
             gap: 6px;
+            padding: 8px 12px;
+            border-radius: 12px;
         }
-        .variation-badge.up { color: var(--green-up); }
-        .variation-badge.down { color: var(--red-down); }
-        .variation-badge.neutral { color: var(--text-muted); }
-
-        /* Barra de Fecha (Calendario) */
-        .date-bar {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-        .date-display {
-            flex: 1;
-            background: var(--card-dark);
-            border-radius: 16px;
-            padding: 16px 20px;
-            font-size: 1rem;
-            font-weight: 600;
+        .variation-badge.up { color: var(--algo-green); background: rgba(0, 200, 83, 0.1); }
+        .variation-badge.down { color: #F44336; background: rgba(244, 67, 54, 0.1); }
+        .variation-badge.neutral { color: var(--text-light); background: var(--algo-bg); }
+        
+        .rate-value-text {
+            font-size: 0.9rem;
             color: var(--text-light);
+            font-weight: 700;
+            background: var(--algo-bg);
+            padding: 8px 12px;
+            border-radius: 12px;
+        }
+
+        /* Barra de Fecha */
+        .date-bar {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 16px 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-color);
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(96, 43, 122, 0.05);
         }
         .date-display input[type="date"] {
             background: transparent;
             border: none;
-            color: var(--text-light);
-            font-size: 1rem;
-            font-weight: 600;
+            color: var(--algo-purple);
+            font-size: 1.1rem;
+            font-weight: 800;
             outline: none;
             width: 100%;
             cursor: pointer;
         }
         .date-display input[type="date"]::-webkit-calendar-picker-indicator {
-            filter: invert(0.7);
             cursor: pointer;
+            opacity: 0.6;
         }
 
-        /* Botones de acción inferiores */
+        /* Botones Inferiores */
         .action-bar {
             display: flex;
             gap: 12px;
-            margin-top: 8px;
+            margin-top: 16px;
         }
         .action-btn {
             flex: 1;
-            background: var(--card-dark);
-            border: 1px solid var(--border-subtle);
-            border-radius: 16px;
-            padding: 16px 10px;
-            color: var(--text-light);
-            font-size: 0.95rem;
-            font-weight: 600;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 16px;
+            color: var(--algo-purple);
+            font-size: 1rem;
+            font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: background 0.2s;
+            box-shadow: 0 4px 15px rgba(96, 43, 122, 0.05);
         }
-        .action-btn:active { background: #333; }
         .action-btn.icon-only {
             flex: 0 0 auto;
-            padding: 16px;
-            width: 60px;
+            width: 64px;
+            color: var(--algo-shock);
+        }
+        .action-btn:active {
+            background: var(--algo-bg);
         }
 
-        /* Barra de estado / refrescar */
+        /* Estado de actualización */
         .refresh-bar {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            margin-top: 20px;
-            padding: 0 4px;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-        .refresh-btn {
-            background: none;
-            border: none;
-            color: var(--algo-pink);
+            margin-top: 24px;
+            font-size: 0.8rem;
+            color: var(--text-light);
             font-weight: 600;
-            cursor: pointer;
-            font-size: 0.85rem;
         }
-        .refresh-btn:active { opacity: 0.7; }
 
+        /* Texto Inferior */
         .disclaimer {
             text-align: center;
-            font-size: 0.65rem;
-            color: #555;
-            margin-top: 24px;
-            line-height: 1.4;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-weight: 600;
         }
-
-        /* Panel de Historial */
+        
+        /* Historial (Oculto por defecto, diseño claro) */
         .history-panel {
             display: none;
-            background: var(--card-dark);
+            background: var(--white);
             border-radius: 20px;
-            padding: 16px;
+            padding: 20px;
             margin-top: 16px;
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-color);
             max-height: 250px;
             overflow-y: auto;
         }
@@ -279,156 +285,163 @@
             display: flex;
             justify-content: space-between;
             padding: 12px 0;
-            border-bottom: 1px solid var(--border-subtle);
-            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
         }
         .history-item:last-child { border-bottom: none; }
-        .history-date { color: var(--text-muted); }
-        .history-rate { font-weight: 700; color: var(--text-light); }
-
-        /* Skeleton loader */
-        .skeleton {
-            background: #333;
-            border-radius: 6px;
-            animation: pulse 1.2s infinite;
-            color: transparent !important;
-        }
-        @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.4; }
-            100% { opacity: 1; }
-        }
+        .history-date { color: var(--text-light); font-weight: 600; }
+        .history-rate { font-weight: 800; color: var(--algo-purple); }
     </style>
 </head>
 <body>
 
 <div class="app-container">
 
-    <!-- Logo Oficial de Algorithmics -->
+    <!-- Logo Oficial -->
     <div class="logo-area">
         <img src="https://alg.academy/images/logo.svg" alt="Algorithmics" class="official-logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Logo_Algorithmics.png/512px-Logo_Algorithmics.png'">
-        <h1>Algorithmics</h1>
-        <p>Calculadora BCV</p>
+        <h1>Tasas BCV</h1>
+        <p>Desliza para ver Dólar y Euro</p>
     </div>
 
-    <!-- Tarjeta de cálculo principal -->
-    <div class="rate-card">
-        <!-- Botones USD / EUR -->
-        <div class="currency-tabs">
-            <button class="currency-tab active usd" id="tabUSD" onclick="setCurrency('USD')">Dólar BCV</button>
-            <button class="currency-tab" id="tabEUR" onclick="setCurrency('EUR')">Euro BCV</button>
-        </div>
+    <!-- Contenedor Deslizable de Tarjetas -->
+    <div class="swipe-container">
+        
+        <!-- TARJETA DÓLAR -->
+        <div class="rate-card" id="cardUSD">
+            <div class="card-header">
+                <div class="currency-title">Dólar BCV</div>
+                <span style="font-size: 1.5rem; color: var(--algo-green);">$</span>
+            </div>
+            
+            <div class="calc-row">
+                <span class="calc-label">$</span>
+                <div class="calc-input-wrapper">
+                    <input type="number" id="amountUSD" placeholder="1.00" step="0.01" min="0" inputmode="decimal" value="1.00">
+                    <button class="copy-btn" onclick="copyAmount('amountUSD')">📋</button>
+                </div>
+            </div>
+            
+            <div class="calc-row" style="border-bottom: none; padding-top: 10px;">
+                <span class="calc-label" style="color: var(--algo-purple);">Bs</span>
+                <div class="calc-input-wrapper">
+                    <span class="calc-value" id="resultUSD">0,00</span>
+                    <button class="copy-btn" onclick="copyResult('resultUSD')">📋</button>
+                </div>
+            </div>
 
-        <!-- Input Monto -->
-        <div class="calc-row">
-            <span class="calc-label" id="symbolLabel">$</span>
-            <div class="calc-input-wrapper">
-                <input type="number" id="amountInput" placeholder="1.00" step="0.01" min="0" inputmode="decimal" value="1.00">
-                <button class="copy-btn" onclick="copyAmount()" title="Copiar monto">📋</button>
+            <div class="variation-row">
+                <div class="variation-badge neutral" id="varUSD">
+                    <span id="varIconUSD">→</span>
+                    <span id="varTextUSD">0.00 (0%)</span>
+                </div>
+                <div class="rate-value-text" id="rateValUSD">Tasa: --</div>
             </div>
         </div>
 
-        <!-- Resultado en Bolívares -->
-        <div class="calc-row">
-            <span class="calc-label">Bs</span>
-            <div class="calc-input-wrapper">
-                <span class="calc-value" id="resultBs">0,00</span>
-                <button class="copy-btn" onclick="copyResult()" title="Copiar resultado">📋</button>
+        <!-- TARJETA EURO -->
+        <div class="rate-card" id="cardEUR">
+            <div class="card-header">
+                <div class="currency-title eur-title">Euro BCV</div>
+                <span style="font-size: 1.5rem; color: var(--algo-shock);">€</span>
+            </div>
+            
+            <div class="calc-row">
+                <span class="calc-label">€</span>
+                <div class="calc-input-wrapper">
+                    <input type="number" id="amountEUR" placeholder="1.00" step="0.01" min="0" inputmode="decimal" value="1.00">
+                    <button class="copy-btn" onclick="copyAmount('amountEUR')">📋</button>
+                </div>
+            </div>
+            
+            <div class="calc-row" style="border-bottom: none; padding-top: 10px;">
+                <span class="calc-label" style="color: var(--algo-purple);">Bs</span>
+                <div class="calc-input-wrapper">
+                    <span class="calc-value" id="resultEUR">0,00</span>
+                    <button class="copy-btn" onclick="copyResult('resultEUR')">📋</button>
+                </div>
+            </div>
+
+            <div class="variation-row">
+                <div class="variation-badge neutral" id="varEUR">
+                    <span id="varIconEUR">—</span>
+                    <span id="varTextEUR">Sin datos</span>
+                </div>
+                <div class="rate-value-text" id="rateValEUR">Tasa: --</div>
             </div>
         </div>
 
-        <!-- Variación del día -->
-        <div class="variation-row">
-            <div class="variation-badge up" id="variationBadge">
-                <span id="variationIcon">↑</span>
-                <span id="variationText">+0.00 Bs (0.00%)</span>
-            </div>
-            <span style="color: var(--text-muted); font-size: 0.85rem;" id="rateValueDisplay">Tasa: --</span>
-        </div>
     </div>
 
-    <!-- Calendario para consultar fechas anteriores -->
+    <!-- Calendario -->
     <div class="date-bar">
+        <span style="font-size: 1.2rem;">📅</span>
         <div class="date-display">
             <input type="date" id="datePicker" onchange="loadHistoricalRate()">
         </div>
     </div>
 
-    <!-- Botones inferiores -->
+    <!-- Botones de acción -->
     <div class="action-bar">
         <button class="action-btn" onclick="toggleHistory()">
-            📊 Tasas
+            📊 Ver Historial
         </button>
         <button class="action-btn icon-only" onclick="refreshRates()">
             🔄
         </button>
     </div>
 
-    <!-- Panel de historial desplegable -->
+    <!-- Historial -->
     <div class="history-panel" id="historyPanel">
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">Últimos 7 días</div>
+        <div style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 12px; font-weight: 700;">Últimos 7 días</div>
         <div id="historyList"></div>
     </div>
 
-    <!-- Estado de actualización -->
+    <!-- Estado de conexión -->
     <div class="refresh-bar">
-        <span id="statusText">Cargando tasas...</span>
-        <button class="refresh-btn" onclick="refreshRates()">↻ Actualizar</button>
+        <span id="statusText">Conectando...</span>
     </div>
 
-    <!-- Nota legal -->
+    <!-- Texto exigido al final -->
     <div class="disclaimer">
-        Tasa oficial publicada por el BCV en bcv.org.ve.<br>
-        App no oficial. Solo para referencia.
+        App para referencia
     </div>
 
 </div>
 
 <script>
-    // ===== Configuración de la API =====
-    // Usamos bcv.today por ser una API pública sin problemas de CORS
+    // Configuración de la API
     const API_URL = 'https://bcv.today/api/v1/rate.json';
     const HISTORY_URL = 'https://bcv.today/api/v1/history.json';
 
-    // ===== Variables de Estado =====
-    let currentCurrency = 'USD';
     let rates = { USD: null, EUR: null, effectiveDate: null, previousUSD: null };
 
-    // ===== Inicialización =====
     document.addEventListener('DOMContentLoaded', () => {
-        // Poner la fecha de hoy en el calendario por defecto
         const today = new Date().toISOString().split('T')[0];
         document.getElementById('datePicker').value = today;
         fetchRates();
     });
 
-    // ===== Obtener tasas actuales =====
     async function fetchRates() {
         const statusEl = document.getElementById('statusText');
         statusEl.textContent = 'Cargando...';
-        statusEl.style.color = 'var(--text-muted)';
-        
-        document.getElementById('resultBs').textContent = '...';
-        document.getElementById('rateValueDisplay').textContent = 'Tasa: ...';
 
         try {
             const res = await fetch(API_URL + '?_=' + Date.now());
-            if (!res.ok) throw new Error('Error HTTP ' + res.status);
+            if (!res.ok) throw new Error('Error de red');
             const data = await res.json();
 
             rates.USD = data.USD;
             rates.EUR = data.EUR;
             rates.effectiveDate = data.effective_date;
 
-            // Obtener dato del día anterior para la variación
             try {
                 const histRes = await fetch(HISTORY_URL + '?_=' + Date.now());
                 if (histRes.ok) {
                     const hist = await histRes.json();
                     const entries = hist.entries || hist;
                     if (Array.isArray(entries) && entries.length >= 2) {
-                        const lastTwo = entries.slice(-2);
-                        rates.previousUSD = lastTwo[0].USD || lastTwo[0].usd;
+                        rates.previousUSD = entries[entries.length - 2].USD;
                     }
                 }
             } catch (e) { /* Silencioso */ }
@@ -437,100 +450,72 @@
             updateUI();
 
         } catch (error) {
-            console.error(error);
-            statusEl.textContent = 'Error de conexión. Usando respaldo.';
-            statusEl.style.color = 'var(--red-down)';
+            statusEl.textContent = 'Error. Usando respaldo.';
             
-            // Datos de respaldo (basados en la tasa oficial del 03/12/2026)
+            // Respaldos en caso de fallo (Tasas de ejemplo)
             rates.USD = 934.2954;
             rates.EUR = 1014.6635;
             rates.effectiveDate = '2026-12-03';
-            rates.previousUSD = 932.0864; // Para simular la subida
+            rates.previousUSD = 932.0864;
             updateUI();
         }
     }
 
-    // ===== Actualizar interfaz visual =====
     function updateUI() {
-        const amount = parseFloat(document.getElementById('amountInput').value) || 0;
-        const rate = currentCurrency === 'USD' ? rates.USD : rates.EUR;
+        // --- Cálculos Dólar ---
+        const amtUSD = parseFloat(document.getElementById('amountUSD').value) || 0;
+        if (rates.USD) {
+            const totalUSD = amtUSD * rates.USD;
+            document.getElementById('resultUSD').textContent = totalUSD.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('rateValUSD').textContent = `Tasa: ${rates.USD.toFixed(4)} Bs`;
 
-        if (rate) {
-            // Cálculo de bolívares
-            const total = amount * rate;
-            document.getElementById('resultBs').textContent = total.toLocaleString('es-VE', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            });
-
-            // Mostrar la tasa aplicada
-            document.getElementById('rateValueDisplay').textContent = `Tasa: ${rate.toFixed(4)} Bs`;
-
-            // Lógica de variación (solo aplicable al Dólar por ahora)
-            const variationBadge = document.getElementById('variationBadge');
-            const variationIcon = document.getElementById('variationIcon');
-            const variationText = document.getElementById('variationText');
-
-            if (currentCurrency === 'USD' && rates.previousUSD) {
-                const diff = rate - rates.previousUSD;
+            // Variación Dólar
+            if (rates.previousUSD) {
+                const diff = rates.USD - rates.previousUSD;
                 const pct = (diff / rates.previousUSD) * 100;
+                const badge = document.getElementById('varUSD');
                 
                 if (diff > 0) {
-                    variationBadge.className = 'variation-badge up';
-                    variationIcon.textContent = '↑';
+                    badge.className = 'variation-badge up';
+                    document.getElementById('varIconUSD').textContent = '↑';
                 } else if (diff < 0) {
-                    variationBadge.className = 'variation-badge down';
-                    variationIcon.textContent = '↓';
+                    badge.className = 'variation-badge down';
+                    document.getElementById('varIconUSD').textContent = '↓';
                 } else {
-                    variationBadge.className = 'variation-badge neutral';
-                    variationIcon.textContent = '→';
+                    badge.className = 'variation-badge neutral';
+                    document.getElementById('varIconUSD').textContent = '→';
                 }
-                variationText.textContent = `${diff > 0 ? '+' : ''}${diff.toFixed(2)} Bs (${pct.toFixed(2)}%)`;
-            } else {
-                variationBadge.className = 'variation-badge neutral';
-                variationIcon.textContent = '—';
-                variationText.textContent = 'Sin datos de variación';
+                document.getElementById('varTextUSD').textContent = `${diff > 0 ? '+' : ''}${diff.toFixed(2)} Bs (${pct.toFixed(2)}%)`;
             }
-        } else {
-            document.getElementById('resultBs').textContent = '---';
+        }
+
+        // --- Cálculos Euro ---
+        const amtEUR = parseFloat(document.getElementById('amountEUR').value) || 0;
+        if (rates.EUR) {
+            const totalEUR = amtEUR * rates.EUR;
+            document.getElementById('resultEUR').textContent = totalEUR.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('rateValEUR').textContent = `Tasa: ${rates.EUR.toFixed(4)} Bs`;
         }
     }
 
-    // ===== Cambiar entre Dólar y Euro =====
-    function setCurrency(currency) {
-        currentCurrency = currency;
+    // Escuchar inputs en tiempo real
+    document.getElementById('amountUSD').addEventListener('input', updateUI);
+    document.getElementById('amountEUR').addEventListener('input', updateUI);
 
-        document.getElementById('tabUSD').className = 'currency-tab' + (currency === 'USD' ? ' active usd' : '');
-        document.getElementById('tabEUR').className = 'currency-tab' + (currency === 'EUR' ? ' active' : '');
-        document.getElementById('symbolLabel').textContent = currency === 'USD' ? '$' : '€';
-
-        updateUI();
+    function copyAmount(id) {
+        const val = document.getElementById(id).value;
+        navigator.clipboard.writeText(val).then(() => alert('Monto copiado: ' + val));
     }
 
-    // ===== Input en tiempo real =====
-    document.getElementById('amountInput').addEventListener('input', updateUI);
-
-    // ===== Botones de copiar =====
-    function copyAmount() {
-        const val = document.getElementById('amountInput').value;
-        navigator.clipboard.writeText(val).then(() => {
-            alert('Monto copiado: ' + val);
-        });
+    function copyResult(id) {
+        const val = document.getElementById(id).textContent;
+        navigator.clipboard.writeText(val).then(() => alert('Resultado copiado: ' + val + ' Bs'));
     }
 
-    function copyResult() {
-        const val = document.getElementById('resultBs').textContent;
-        navigator.clipboard.writeText(val).then(() => {
-            alert('Resultado copiado: ' + val + ' Bs');
-        });
-    }
-
-    // ===== Refrescar datos =====
     function refreshRates() {
         fetchRates();
     }
 
-    // ===== Consultar fecha pasada =====
     async function loadHistoricalRate() {
         const dateInput = document.getElementById('datePicker').value;
         if (!dateInput) return;
@@ -542,7 +527,7 @@
             const res = await fetch(`https://bcv.today/api/v1/history/${dateInput}.json?_=${Date.now()}`);
             if (!res.ok) {
                 if (res.status === 404) {
-                    alert('No hay datos para esa fecha (puede ser fin de semana o feriado).');
+                    alert('No hay datos para esa fecha.');
                     statusEl.textContent = 'Fecha sin datos';
                     return;
                 }
@@ -556,14 +541,12 @@
 
             statusEl.textContent = `Tasa del ${rates.effectiveDate}`;
             updateUI();
-
         } catch (e) {
             console.error(e);
             statusEl.textContent = 'Error al consultar fecha';
         }
     }
 
-    // ===== Mostrar panel de historial reciente =====
     async function toggleHistory() {
         const panel = document.getElementById('historyPanel');
         if (panel.classList.contains('show')) {
@@ -573,7 +556,7 @@
 
         panel.classList.add('show');
         const listEl = document.getElementById('historyList');
-        listEl.innerHTML = '<div style="color:#999; text-align:center;">Cargando...</div>';
+        listEl.innerHTML = '<div style="color:var(--text-light); text-align:center;">Cargando...</div>';
 
         try {
             const res = await fetch(HISTORY_URL + '?_=' + Date.now());
@@ -586,4 +569,14 @@
                 const usd = e.USD || e.usd;
                 return `<div class="history-item">
                     <span class="history-date">${d}</span>
-                    <span class="history
+                    <span class="history-rate">${usd ? usd.toFixed(2) + ' Bs' : '--'}</span>
+                </div>`;
+            }).join('');
+        } catch (e) {
+            listEl.innerHTML = '<div style="color:#F44336;">Error al cargar historial</div>';
+        }
+    }
+</script>
+
+</body>
+</html>
